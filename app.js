@@ -74,7 +74,76 @@ function toast(msg){const el=document.querySelector('#toast');if(el){el.textCont
 function button(label,action,cls='btn',extra=''){return `<button type="button" class="${cls}" data-action="${action}" ${extra}>${label}</button>`}
 function themeMark(t,size='48px'){const x=theme(t);return `<div class="module-mark" style="background:${x.color};color:${x.accent};width:${size};height:${size}">${x.emoji}</div>`}
 const navs=[['home','🏡','Accueil'],['presentations','📽️','Mes présentations'],['quiz','🎯','Grand Quiz des Services'],['presenter','🎤','Projeter le quiz'],['participant','🎮','Jouer'],['results','🏆','Podium'],['booklet','📖','Livrets PDF']];
-function render(){document.querySelector('#app').innerHTML=`<aside class="sidebar"><div class="brand"><div class="brand-mark">🎲</div><div><div class="brand-name">SERVICES<span class="brand-dot">.FUN</span></div><div class="brand-sub">La boîte à jeux du magasin</div></div></div><div class="nav-label">LE TERRAIN DE JEU</div><nav class="nav">${navs.map(([id,emoji,label])=>`<button class="${state.view===id?'active':''}" data-action="navigate" data-value="${id}"><span class="nav-emoji">${emoji}</span>${label}</button>`).join('')}</nav><div class="sidebar-foot"><span class="pill dark">✨ VERSION TEST V5</span><p>Présentations par service + Grand Quiz commun. Données locales sur cet appareil.</p></div></aside><main class="main"><header class="topbar"><div class="topbar-title"><span class="breadcrumb">🎪 La boîte à jeux <span style="color:#8d8ca6"> / </span> ${esc(state.view==='service'?theme(state.serviceTheme).name:navs.find(x=>x[0]===state.view)?.[2]||'')}</span></div><div class="row"><span class="pill fun-status">🟢 Atelier démo</span><span class="store-lockup" aria-label="Leroy Merlin Calais, prototype interne"><span class="store-logo-triangle" aria-hidden="true"></span><span class="store-logo-copy">LEROY MERLIN<small>CALAIS · DÉMO INTERNE</small></span></span><div class="avatar">⚡</div></div></header><div class="content">${viewHtml()}</div></main><div id="toast" class="hide toast-v2"></div>${state.player?playerHtml():''}${state.pptPlayer?pptPlayerHtml():''}${state.modal?modalHtml():''}`;}
+
+const LOCAL_AUTH_ALLOWED=Object.freeze({
+  'cedric.ledez@leroymerlin.fr':'Cédric Ledez',
+  'madison.florent@leroymerlin.fr':'Madison Florent',
+  'julia.lhommel@leroymerlin.fr':'Julia Lhommel',
+  'clement.boutiflat@leroymerlin.fr':'Clément Boutiflat',
+  'mathieu.debienne@leroymerlin.fr':'Mathieu Debienne',
+  'berenice.chevalier@leroymerlin.fr':'Bérénice Chevalier'
+});
+const LOCAL_AUTH_PROFILES_KEY='servicesFunLocalProfilesV1';
+const LOCAL_AUTH_SESSION_KEY='servicesFunLocalSessionV1';
+const localAuthUI={screen:'login',email:'',message:''};
+function localAuthProfiles(){try{const p=JSON.parse(localStorage.getItem(LOCAL_AUTH_PROFILES_KEY)||'{}');return p&&typeof p==='object'?p:{}}catch{return{}}}
+function localAuthEmail(){try{const e=(sessionStorage.getItem(LOCAL_AUTH_SESSION_KEY)||'').toLowerCase();return LOCAL_AUTH_ALLOWED[e]?e:''}catch{return''}}
+function localAuthEncode(bytes){let s='';for(const b of bytes)s+=String.fromCharCode(b);return btoa(s)}
+function localAuthDecode(text){return Uint8Array.from(atob(text),c=>c.charCodeAt(0))}
+async function localAuthHash(password,salt){const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:localAuthDecode(salt),iterations:80000,hash:'SHA-256'},key,256);return localAuthEncode(new Uint8Array(bits))}
+function localAuthIdentity(){const email=localAuthEmail();if(!email)return'';const name=LOCAL_AUTH_ALLOWED[email].split(' ')[0];return '<span class="local-auth-greeting">👋 '+esc(name)+'</span><button type="button" class="local-auth-signout" data-auth-action="logout">Déconnexion</button>'}
+function localAuthHtml(){
+ const email=esc(localAuthUI.email||'');
+ const notice=localAuthUI.message?'<div class="local-auth-message" role="status" aria-live="polite">'+esc(localAuthUI.message)+'</div>':'';
+ let form='';
+ if(localAuthUI.screen==='register'){
+  form='<form data-auth-form="register"><label class="local-auth-field"><span>Adresse e-mail de l’équipe</span><input name="email" type="email" autocomplete="email" value="'+email+'" placeholder="prenom.nom@leroymerlin.fr" required></label><label class="local-auth-field"><span>Choisis ton mot de passe</span><input name="password" type="password" autocomplete="new-password" minlength="8" required></label><label class="local-auth-field"><span>Confirme ton mot de passe</span><input name="confirm" type="password" autocomplete="new-password" minlength="8" required></label><button class="local-auth-submit" type="submit">Créer mon profil <span>→</span></button></form><button class="local-auth-link" type="button" data-auth-action="login">J’ai déjà un profil sur cet appareil</button>';
+ }else if(localAuthUI.screen==='reset'){
+  form='<form data-auth-form="reset"><label class="local-auth-field"><span>Adresse e-mail de l’équipe</span><input name="email" type="email" autocomplete="email" value="'+email+'" placeholder="prenom.nom@leroymerlin.fr" required></label><label class="local-auth-field"><span>Nouveau mot de passe</span><input name="password" type="password" autocomplete="new-password" minlength="8" required></label><label class="local-auth-field"><span>Confirme le nouveau mot de passe</span><input name="confirm" type="password" autocomplete="new-password" minlength="8" required></label><p class="local-auth-local-note">Cette réinitialisation ne vérifie pas ton adresse et ne passe pas par e-mail. Elle remplace le mot de passe de ce profil sur cet appareil uniquement.</p><button class="local-auth-submit" type="submit">Enregistrer le nouveau mot de passe <span>→</span></button></form><button class="local-auth-link" type="button" data-auth-action="login">Retour à la connexion</button>';
+ }else{
+  form='<form data-auth-form="login"><label class="local-auth-field"><span>Adresse e-mail</span><input name="email" type="email" autocomplete="username" value="'+email+'" placeholder="prenom.nom@leroymerlin.fr" required></label><label class="local-auth-field"><span>Mot de passe</span><input name="password" type="password" autocomplete="current-password" required></label><button class="local-auth-submit" type="submit">Entrer dans l’atelier <span>→</span></button></form><div class="local-auth-links"><button class="local-auth-link" type="button" data-auth-action="register">Première connexion ? Créer mon profil</button><button class="local-auth-link" type="button" data-auth-action="reset">Mot de passe oublié sur cet appareil ?</button></div>';
+ }
+ const heading=localAuthUI.screen==='register'?'Première connexion':localAuthUI.screen==='reset'?'Nouveau mot de passe':'Ravi de te revoir !';
+ const sub=localAuthUI.screen==='register'?'Choisis un mot de passe pour ton profil local.':localAuthUI.screen==='reset'?'Réinitialise le profil conservé dans ce navigateur.':'Connecte-toi pour retrouver ton atelier sur cet appareil.';
+ return '<main class="local-auth-page"><div class="local-auth-decoration local-auth-decoration-one">✦</div><div class="local-auth-decoration local-auth-decoration-two">✳</div><div class="local-auth-layout"><section class="local-auth-intro"><span class="local-auth-kicker">🎲 SERVICES.FUN · CALAIS</span><h1>Les services, <em>c’est du jeu !</em></h1><p>Un espace pour apprendre, créer des diapos et lancer des défis entre collègues.</p><div class="local-auth-mascot"><img src="assets/fidelite_fun_panier.svg" alt="Panier souriant avec sa carte de fidélité"><span>PRÊT·E À JOUER ?</span></div><div class="local-auth-stickers"><span>🚚 Livraison</span><span>🛠️ Pose</span><span>💚 Fidélité</span><span>🎯 Quiz</span></div></section><section class="local-auth-card"><div class="local-auth-card-head"><span class="local-auth-mini-logo">🎪</span><div><strong>Ton espace équipe</strong><small>CALais · ATELIER DES SERVICES</small></div></div><span class="local-auth-eyebrow">'+(localAuthUI.screen==='login'?'BON RETOUR DANS L’ÉQUIPE':'ACCÈS COLLABORATEUR')+'</span><h2>'+heading+'</h2><p class="local-auth-sub">'+sub+'</p>'+notice+form+'<div class="local-auth-foot"><span>🔒 Profil enregistré dans ce navigateur</span><small>Chaque personne crée son profil sur son appareil.</small></div></section></div><div class="local-auth-orbit local-auth-orbit-a"></div><div class="local-auth-orbit local-auth-orbit-b"></div></main>';
+}
+function render(){
+ const app=document.querySelector('#app');
+ if(!localAuthEmail()){document.body.classList.add('local-auth-active');app.innerHTML=localAuthHtml();return}
+ document.body.classList.remove('local-auth-active');
+ renderWorkspace();
+}
+function localAuthSetMessage(message){localAuthUI.message=message;render()}
+async function localAuthSubmit(form){
+ const values=new FormData(form);
+ const email=String(values.get('email')||'').trim().toLowerCase();
+ const password=String(values.get('password')||'');
+ const confirm=String(values.get('confirm')||'');
+ localAuthUI.email=email;
+ const name=LOCAL_AUTH_ALLOWED[email];
+ if(!name){localAuthSetMessage('Cette adresse ne figure pas dans la liste de l’équipe. Vérifie-la avec Cédric.');return}
+ if(password.length<8){localAuthSetMessage('Choisis un mot de passe d’au moins 8 caractères.');return}
+ if(password!==confirm&&(localAuthUI.screen==='register'||localAuthUI.screen==='reset')){localAuthSetMessage('Les deux mots de passe ne correspondent pas.');return}
+ try{
+  if(!crypto?.subtle||!crypto?.getRandomValues){localAuthSetMessage('Le navigateur ne permet pas de créer un mot de passe local. Ouvre le site dans un navigateur récent.');return}
+  const profiles=localAuthProfiles();
+  if(localAuthUI.screen==='login'){
+   const profile=profiles[email];
+   if(!profile){localAuthSetMessage('Aucun profil local trouvé pour cette adresse. Crée ton profil sur cet appareil.');return}
+   const digest=await localAuthHash(password,profile.salt);
+   if(digest!==profile.digest){localAuthSetMessage('Mot de passe incorrect pour ce profil local.');return}
+  }else{
+   if(localAuthUI.screen==='register'&&profiles[email]){localAuthSetMessage('Un profil existe déjà sur cet appareil. Connecte-toi ou réinitialise son mot de passe ici.');return}
+   if(localAuthUI.screen==='reset'&&!profiles[email]){localAuthSetMessage('Aucun profil local à réinitialiser. Crée d’abord ton profil sur cet appareil.');return}
+   const saltBytes=new Uint8Array(16);crypto.getRandomValues(saltBytes);const salt=localAuthEncode(saltBytes);
+   profiles[email]={name,salt,digest:await localAuthHash(password,salt),createdAt:new Date().toISOString()};
+   localStorage.setItem(LOCAL_AUTH_PROFILES_KEY,JSON.stringify(profiles));
+  }
+  sessionStorage.setItem(LOCAL_AUTH_SESSION_KEY,email);
+  localAuthUI.message='';localAuthUI.email='';localAuthUI.screen='login';state.view='home';render();window.scrollTo(0,0);
+ }catch(error){localAuthSetMessage('Impossible d’enregistrer ce profil dans le stockage de ce navigateur.');}
+}
+function renderWorkspace(){<aside class="sidebar"><div class="brand"><div class="brand-mark">🎲</div><div><div class="brand-name">SERVICES<span class="brand-dot">.FUN</span></div><div class="brand-sub">La boîte à jeux du magasin</div></div></div><div class="nav-label">LE TERRAIN DE JEU</div><nav class="nav">${navs.map(([id,emoji,label])=>`<button class="${state.view===id?'active':''}" data-action="navigate" data-value="${id}"><span class="nav-emoji">${emoji}</span>${label}</button>`).join('')}</nav><div class="sidebar-foot"><span class="pill dark">✨ VERSION TEST V5</span><p>Présentations par service + Grand Quiz commun. Données locales sur cet appareil.</p></div></aside><main class="main"><header class="topbar"><div class="topbar-title"><span class="breadcrumb">🎪 La boîte à jeux <span style="color:#8d8ca6"> / </span> ${esc(state.view==='service'?theme(state.serviceTheme).name:navs.find(x=>x[0]===state.view)?.[2]||'')}</span></div><div class="row"><span class="pill fun-status">🟢 Atelier démo</span><span class="store-lockup" aria-label="Leroy Merlin Calais, prototype interne"><span class="store-logo-triangle" aria-hidden="true"></span><span class="store-logo-copy">LEROY MERLIN<small>CALAIS · DÉMO INTERNE</small></span></span>${localAuthIdentity()}<div class="avatar">⚡</div></div></header><div class="content">${viewHtml()}</div></main><div id="toast" class="hide toast-v2"></div>${state.player?playerHtml():''}${state.pptPlayer?pptPlayerHtml():''}${state.modal?modalHtml():''}`;}
 
 function thumbnail(type){const chess='SLABMOTSPOSERAM'.slice(0,16).split(''); const grid=(letters,cl)=>`<span class="thumb-grid ${cl}">${letters.map(c=>`<i>${c}</i>`).join('')}</span>`;
  switch(type){
@@ -249,6 +318,19 @@ case 'check-crossword':{const cells=rt.cross?.grid||[];let all=true;for(let r=0;
 case 'word-cell':if(!rt.answered)tryWordEnd(el.dataset.key);break;
 case 'check-wordsearch':award(rt.word.words.length>0&&rt.found.length===rt.word.words.length);break;
 }}
+
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-auth-action]');if(!btn)return;
+ e.preventDefault();localAuthUI.message='';
+ const action=btn.dataset.authAction;
+ if(action==='register'){localAuthUI.screen='register';localAuthUI.email=document.querySelector('[data-auth-form] [name="email"]')?.value||localAuthUI.email}
+ if(action==='reset'){localAuthUI.screen='reset';localAuthUI.email=document.querySelector('[data-auth-form] [name="email"]')?.value||localAuthUI.email}
+ if(action==='login'){localAuthUI.screen='login';localAuthUI.email=document.querySelector('[data-auth-form] [name="email"]')?.value||localAuthUI.email}
+ if(action==='logout'){try{sessionStorage.removeItem(LOCAL_AUTH_SESSION_KEY)}catch{}localAuthUI.screen='login';localAuthUI.email=localAuthEmail()||''}
+ render();
+});
+document.addEventListener('submit',e=>{const form=e.target.closest('[data-auth-form]');if(!form)return;e.preventDefault();localAuthSubmit(form)});
+
 document.addEventListener('click',e=>{const el=e.target.closest('[data-action]');if(!el||el.tagName==='SELECT')return;act(el.dataset.action,el);if(['navigate','open-service','add-service-template','edit-module','goto-atelier','new-service-module','launch-presenter'].includes(el.dataset.action))window.scrollTo(0,0)});
 document.addEventListener('change',e=>{
   const el=e.target;
