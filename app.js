@@ -10,7 +10,7 @@ const THEMES={
  location:{name:'Location',short:'Location',emoji:'🔑',color:'#e5f3e7',accent:'#27704a',sub:'Un outil pour chaque mission',img:'assets/location_fun.webp',tag:'À VOUS DE JOUER'},
  sav:{name:'Service après-vente',short:'SAV',emoji:'🔧',color:'#edf0ef',accent:'#44524d',sub:'Trouvons la bonne solution',img:'assets/sav_fun.webp',tag:'MISSION SOLUTION'},
  retrait:{name:'Retrait 2 h',short:'Retrait 2 h',emoji:'⏱️',color:'#d6f4d6',accent:'#226b48',sub:'Rapide, pratique et malin',img:'assets/retrait_fun.webp',tag:'CHRONO EN MAIN'},
- fidelite:{name:'Fidélisation client',short:'Fidélité',emoji:'💚',color:'#dff4e5',accent:'#146b4d',sub:'Les bons avantages pour chaque projet',img:'assets/fidelite_fun.svg',tag:'CARTE FIDÉLITÉ'}
+ fidelite:{name:'Fidélisation client',short:'Fidélité',emoji:'💚',color:'#dff4e5',accent:'#146b4d',sub:'Les bons avantages pour chaque projet',img:'assets/fidelite_fun_panier.svg',tag:'CARTE FIDÉLITÉ'}
 };
 const TYPES={
  quiz:{label:'Quiz à 4 réponses',emoji:'🎯',desc:'Un quiz façon jeu télé, en quatre couleurs'},
