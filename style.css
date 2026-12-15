@@ -452,3 +452,13 @@ h1,h2,h3{color:#17261c}
 @media screen and (max-width: 850px) {
   body.local-auth-active .local-auth-layout { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Formation collective : mosaïque des sept mascottes existantes. */
+.ppt-global-tile{width:100%;text-align:left;border-color:#20814b;background:#fff;box-shadow:0 6px 0 #b8dfc3}
+.service-art.ppt-global-mosaic,.ppt-global-banner-mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:5px;padding:12px;background:linear-gradient(135deg,#d9f4d8,#fff0a5);position:relative;overflow:hidden}
+.service-art.ppt-global-mosaic{height:170px;padding-bottom:30px}
+.service-art.ppt-global-mosaic img,.ppt-global-banner-mosaic img{display:block;width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;position:static;transform:none;border-radius:8px;filter:none}
+.ppt-global-banner-mosaic{flex:0 1 36%;min-width:0;height:220px;border-radius:20px;align-self:center}
+.ppt-global-chapter-img{width:74px;height:65px;object-fit:contain;border-radius:10px;flex-shrink:0;background:#e8f6e8}
+@media(max-width:850px){.ppt-global-banner-mosaic{width:100%;flex:auto;height:160px}.service-art.ppt-global-mosaic{height:155px}}
+@media(max-width:550px){.ppt-global-banner-mosaic{height:140px}.service-art.ppt-global-mosaic{height:130px}}
