@@ -462,3 +462,14 @@ h1,h2,h3{color:#17261c}
 .ppt-global-chapter-img{width:74px;height:65px;object-fit:contain;border-radius:10px;flex-shrink:0;background:#e8f6e8}
 @media(max-width:850px){.ppt-global-banner-mosaic{width:100%;flex:auto;height:160px}.service-art.ppt-global-mosaic{height:155px}}
 @media(max-width:550px){.ppt-global-banner-mosaic{height:140px}.service-art.ppt-global-mosaic{height:130px}}
+
+/* Photo de groupe : mêmes mascottes, un seul visuel, sans mosaïque. */
+.service-card.ppt-global-tile{border-color:#dfe9df;box-shadow:0 8px 0 #cee5d3,0 20px 32px #0f432020}
+.service-art.ppt-global-team-art{width:100%;aspect-ratio:1.65;background:#c8e66e;overflow:hidden}
+.service-art.ppt-global-team-art img{width:100%;height:100%;display:block;object-fit:contain;object-position:center;background:#c8e66e;transition:transform .35s}
+.service-card:hover .ppt-global-team-art img{transform:scale(1.025);transform-origin:center}
+.ppt-global-team-art .service-index{z-index:2;background:#14552d;color:white;box-shadow:0 2px 6px #143f2833}
+.ppt-global-team-banner{align-self:center;min-width:0;margin:12px;border-radius:20px;overflow:hidden;background:#d7ee85;box-shadow:0 5px 0 #c0dcaa}
+.ppt-global-team-banner img{display:block;width:100%;height:auto;object-fit:contain}
+@media(max-width:640px){.service-art.ppt-global-team-art{aspect-ratio:1.05}.ppt-global-team-banner{margin:8px 14px 14px}}
+@media(prefers-reduced-motion:reduce){.service-card:hover .ppt-global-team-art img{transform:none}}
