@@ -440,3 +440,15 @@ h1,h2,h3{color:#17261c}
 .local-auth-orbit{position:absolute;border:1px dashed #acd7aa;border-radius:50%;pointer-events:none}.local-auth-orbit-a{width:480px;height:480px;right:-170px;top:-235px}.local-auth-orbit-b{width:330px;height:330px;left:-180px;bottom:-180px}
 @media(max-width:850px){.local-auth-layout{grid-template-columns:1fr;max-width:600px;gap:24px}.local-auth-intro{text-align:center}.local-auth-intro>p{margin-inline:auto}.local-auth-mascot{height:200px;margin-inline:auto}.local-auth-stickers{justify-content:center}.local-auth-card{max-width:600px}}
 @media(max-width:560px){.local-auth-page{padding:18px 14px 25px}.local-auth-layout{gap:18px}.local-auth-intro h1{font-size:39px;margin:16px auto 10px}.local-auth-intro>p{font-size:13px}.local-auth-mascot{height:150px;width:90%;border-radius:24px}.local-auth-stickers{gap:6px}.local-auth-stickers span{font-size:10px;padding:7px 9px}.local-auth-card{padding:23px 19px;border-radius:23px}.local-auth-card-head{margin-bottom:19px}.local-auth-greeting{display:none}.local-auth-signout{padding:7px 8px;font-size:10px}.local-auth-decoration{font-size:30px}}
+
+
+/* Desktop login: the workspace sidebar grid must not constrain the auth page. */
+@media screen {
+  body.local-auth-active #app.app { display: block; width: 100%; min-width: 0; }
+  body.local-auth-active .local-auth-page { width: 100%; min-width: 0; }
+  body.local-auth-active .local-auth-layout { grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); }
+  body.local-auth-active .local-auth-intro, body.local-auth-active .local-auth-card { min-width: 0; }
+}
+@media screen and (max-width: 850px) {
+  body.local-auth-active .local-auth-layout { grid-template-columns: minmax(0, 1fr); }
+}
