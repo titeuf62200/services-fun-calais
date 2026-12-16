@@ -48,6 +48,224 @@ function loyaltyPresentation(){
   mk('Leroy&Moi Pro','PUBLIC · CLIENTS PROFESSIONNELS\nPaliers annuels d’achats TTC\n\n3 % · 0 à 9 999 €  |  GOLD 6 % · 10 000 à 24 999 €  |  PLATINE 8 % · plus de 25 000 €\n\nCHANTIER PRO · 10 % dès 2 000 € d’achats\nRetour 12 mois sans ticket\nPaiement différé : déploiement en cours · conseiller dédié : POC en cours','assets/fidelite_lmpro.svg','Les éléments déploiement/POC sont présentés comme en cours dans le document fourni.')
  ]};
 }
+
+/* Référentiel public Leroy Merlin, consulté le 16/12/2026. Migration non destructive. */
+const PPT_PUBLIC_CONTENT={
+ "livraison": [
+  [
+   "Les solutions pour chaque achat",
+   "À DOMICILE / CHANTIER : pour éviter les contraintes de transport.\nPOINT RELAIS : pour les colis éligibles.\nEXPRESS 24 H : uniquement sur les références signalées.\nRETRAIT MAGASIN : gratuit si disponible.",
+   "https://media.adeo.com/media/4321348/media.jpeg?crop=16%3A9&width=500",
+   "https://www.leroymerlin.fr/services/service-client/nos-retraits-et-modes-de-livraison.html"
+  ],
+  [
+   "Bien qualifier la livraison",
+   "Poids et dimensions des produits\nAdresse, accès du camion, étage et contraintes du chantier\nDate souhaitée et présence du client\nVérifier si une prestation dans la pièce est proposée.",
+   null,
+   "https://www.leroymerlin.fr/services/service-client/nos-retraits-et-modes-de-livraison.html"
+  ],
+  [
+   "Tarif et délai : pas de surprise",
+   "Le prix dépend du poids, du volume et du mode choisi.\nPour les articles encombrants, le transporteur organise un rendez-vous.\nConfirmer le tarif et la date dans l’outil de vente avant de s’engager.",
+   "https://media.adeo.com/media/4321348/media.jpeg?crop=16%3A9&width=500",
+   "https://www.leroymerlin.fr/services/service-client/nos-retraits-et-modes-de-livraison.html"
+  ],
+  [
+   "Le bon réflexe au rayon",
+   "Exemple : un client achète un portail ou une palette de dalles.\nProposer la livraison avant la caisse ; vérifier l’accès et le lieu de dépose.\nEn cas d’incident de livraison, orienter vers le service client.",
+   null,
+   "https://www.leroymerlin.fr/services/service-client/nos-retraits-et-modes-de-livraison.html ; https://www.leroymerlin.fr/magasins/calais.html"
+  ]
+ ],
+ "financement": [
+  [
+   "Financer le projet avec Oney",
+   "Le financement permet de répartir le paiement d’un projet.\nLe client peut estimer son budget avant de venir en magasin.\nLeroy Merlin travaille avec Oney ; l’accord dépend du dossier.",
+   "https://media.adeo.com/media/1502746/format/jpeg/.jpg?width=500",
+   "https://www.leroymerlin.fr/services/service-client/financement.html"
+  ],
+  [
+   "Les offres fidélité",
+   "LEROY&MOI : accès à une offre 5 fois sans frais.\nLEROY&MOI+ : offre 10 fois sans frais, une fois par an, de 500 à 3 000 € selon modalités.\nVérifier les exclusions et les offres disponibles.",
+   "https://media.adeo.com/media/5556472/media.png?quality=75",
+   "https://www.leroymerlin.fr/programme-de-fidelite/ ; https://www.leroymerlin.fr/produits/bonnes-affaires/financement/paiement-en-10x-sans-frais/"
+  ],
+  [
+   "Accompagner sans promettre",
+   "Identifier le coût total du projet et le besoin du client.\nOrienter vers l’espace financement ou le simulateur Oney.\nFaire confirmer les pièces, échéances, frais et conditions d’acceptation.",
+   null,
+   "https://www.leroymerlin.fr/services/service-client/financement.html"
+  ],
+  [
+   "Le financement responsable",
+   "Ne jamais garantir l’accord du crédit.\nExpliquer la différence entre paiement fractionné et crédit.\nUn crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.",
+   "https://media.adeo.com/media/1502746/format/jpeg/.jpg?width=500",
+   "https://www.leroymerlin.fr/services/service-client/paiement/ ; https://www.leroymerlin.fr/services/service-client/financement.html"
+  ]
+ ],
+ "pose": [
+  [
+   "De l’idée au chantier terminé",
+   "Proposer la pose lorsque le client manque de temps, d’outils ou de savoir-faire.\nUn artisan partenaire réalise les travaux selon le devis.\nLe magasin coordonne les étapes prévues dans la prestation.",
+   "https://media.adeo.com/media/3926898/media.jpeg?crop=4%3A3&width=900",
+   "https://www.leroymerlin.fr/services/tous-nos-services-autour-de-cuisine/votre-nouvelle-cuisine-posee-par-un-artisan-partenaire.html"
+  ],
+  [
+   "Les étapes d’un projet posé",
+   "Conseil et premier chiffrage\nVisite technique si nécessaire\nDevis définitif : produits + prestation\nPlanification puis réalisation et suivi",
+   null,
+   "https://www.leroymerlin.fr/services/tous-nos-services-autour-de-cuisine/votre-nouvelle-cuisine-posee-par-un-artisan-partenaire.html"
+  ],
+  [
+   "Ce que couvre la prestation",
+   "Exemple cuisine : montage, plan de travail, évier, électroménager et finitions selon devis.\nDépose et adaptations éventuelles : à confirmer.\nLes garanties dépendent de la nature des travaux.",
+   "https://media.adeo.com/media/3926898/media.jpeg?crop=4%3A3&width=900",
+   "https://www.leroymerlin.fr/services/tous-nos-services-autour-de-cuisine/votre-nouvelle-cuisine-posee-par-un-artisan-partenaire.html"
+  ],
+  [
+   "Un réflexe pour tous les rayons",
+   "Cuisine, salle de bains, menuiserie, chauffage, isolation : vérifier les prestations disponibles.\nPour un projet portail, terrasse ou clôture, consulter le catalogue local avant de proposer un devis.\nIdentifier les contraintes techniques et le bon interlocuteur.",
+   null,
+   "https://www.leroymerlin.fr/magasins/calais.html ; https://www.leroymerlin.fr/services/"
+  ]
+ ],
+ "location": [
+  [
+   "Louer plutôt qu’acheter",
+   "Pour un besoin ponctuel : outil professionnel sans achat ni stockage.\nEntretien du jardin, nettoyage, ponçage, découpe, gros œuvre.\nLe catalogue inclut une offre partenaire LOXAM.",
+   "https://media.adeo.com/media/5458828/media.png?quality=75",
+   "https://www.leroymerlin.fr/services/location/location-de-materiel/"
+  ],
+  [
+   "Réserver et retirer",
+   "Identifier le matériel adapté et les dates\nVérifier la disponibilité et réserver\nConfirmer le paiement et le retrait\nExpliquer le fonctionnement et la sécurité",
+   null,
+   "https://www.leroymerlin.fr/services/location/location-de-materiel/"
+  ],
+  [
+   "Durée, dépôt et consommables",
+   "La journée est calendaire, pas une durée de 24 h.\nVérifier dépôt de garantie, accessoires, protections et consommables.\nProlongation : appeler le magasin avant le retour prévu.",
+   "https://media.adeo.com/media/5458828/media.png?quality=75",
+   "https://www.leroymerlin.fr/services/location/location-de-materiel/"
+  ],
+  [
+   "Location d’utilitaire",
+   "Pour transporter les articles volumineux, vérifier les véhicules disponibles à Calais.\nConfirmer le permis requis, les conditions, le créneau et le coût auprès du service.\nLes marchandises restent au magasin de retrait prévu.",
+   null,
+   "https://www.leroymerlin.fr/services/location/location-utilitaire/ ; https://www.leroymerlin.fr/magasins/calais.html"
+  ]
+ ],
+ "sav": [
+  [
+   "Réparer ou entretenir ?",
+   "Réparation : appareil en panne, diagnostic puis intervention.\nEntretien : machine fonctionnelle, prévention des pannes.\nPièces détachées et solutions pour prolonger la vie du produit.",
+   "https://media.adeo.com/media/1413320/format/jpeg?crop=16%3A9&width=500",
+   "https://www.leroymerlin.fr/services/service-client/service-apres-vente/"
+  ],
+  [
+   "Le parcours SAV",
+   "Identifier le produit, son vendeur et la panne\nDéclaration en ligne ou en magasin\nDiagnostic puis intervention / devis\nSuivi depuis le compte, notification au retour",
+   null,
+   "https://www.leroymerlin.fr/services/service-client/service-apres-vente/reparation/"
+  ],
+  [
+   "Garantie et hors garantie",
+   "Panne couverte : prise en charge selon garantie.\nHors garantie : diagnostic annoncé à 30 €, déduit si devis accepté.\nDépannage simple : 10 € par tranche de 10 min si disponible.\nVérifier le tarif avant engagement.",
+   "https://media.adeo.com/media/6002628/media.png",
+   "https://www.leroymerlin.fr/services/service-client/service-apres-vente/reparation/"
+  ],
+  [
+   "Orienter au bon endroit",
+   "Marketplace : contacter le vendeur partenaire via le compte.\nAchat ailleurs encore garanti : contacter l’enseigne d’origine.\nProduit fixe ou encombrant : contacter le service client avant déplacement.\nPrêt de matériel : selon magasin et disponibilité.",
+   "https://media.adeo.com/media/1413320/format/jpeg?crop=16%3A9&width=500",
+   "https://www.leroymerlin.fr/services/service-client/service-apres-vente/ ; https://www.leroymerlin.fr/services/service-client/service-apres-vente/reparation/"
+  ]
+ ],
+ "retrait": [
+  [
+   "Le retrait 2 h : gagner du temps",
+   "Retrait gratuit pour les produits éligibles et disponibles dans le magasin choisi.\nCommande sur le site ou l’application, avec choix du créneau.\nAttendre la confirmation que la commande est prête.",
+   "https://media.adeo.com/media/4321348/media.jpeg?crop=16%3A9&width=500",
+   "https://www.leroymerlin.fr/services/service-client/nos-retraits-et-modes-de-livraison.html"
+  ],
+  [
+   "Le parcours client",
+   "Sélectionner Calais et vérifier le stock\nCommander et choisir le retrait proposé\nAttendre le message de disponibilité\nSuivre les instructions de retrait",
+   null,
+   "https://www.leroymerlin.fr/services/service-client/nos-retraits-et-modes-de-livraison.html"
+  ],
+  [
+   "Les solutions de retrait à Calais",
+   "Le magasin annonce le retrait marchandises, le drive et les lockers.\nVérifier les horaires, le lieu exact et l’éligibilité de la commande.\nLes casiers ne conviennent pas à tous les produits.",
+   "https://media.adeo.com/media/4321348/media.jpeg?crop=16%3A9&width=500",
+   "https://www.leroymerlin.fr/magasins/calais.html"
+  ],
+  [
+   "Éviter une mauvaise expérience",
+   "Ne pas promettre 2 h si le produit est indisponible ou vendu par un partenaire Marketplace.\nVérifier le statut de la commande avant d’envoyer le client au retrait.\nPrévoir un véhicule adapté au volume et au poids.",
+   null,
+   "https://www.leroymerlin.fr/services/service-client/nos-retraits-et-modes-de-livraison.html"
+  ]
+ ],
+ "fidelite": [
+  [
+   "LEROY&MOI : les achats du quotidien",
+   "Gratuit. 10 € de remise par 500 points.\nRetours éligibles jusqu’à 12 mois sans ticket.\nFinancement 5x sans frais et garantie réparation prolongée de 2 à 5 ans.\nOffres et avantages partenaires.",
+   "https://media.adeo.com/media/5556473/media.png?quality=75",
+   "https://www.leroymerlin.fr/programme-de-fidelite/"
+  ],
+  [
+   "LEROY&MOI+ : les projets importants",
+   "10 € par an ; remise de bienvenue de 5 %.\nJournée à 10 % par 2 000 points.\nFinancement 10x sans frais selon conditions.\nAssurance casse avec franchise de 70 € selon contrat.",
+   "https://media.adeo.com/media/5556472/media.png?quality=75",
+   "https://www.leroymerlin.fr/programme-de-fidelite/"
+  ],
+  [
+   "Statut Privilège",
+   "Accessible avec LEROY&MOI+ à partir de 10 000 € d’achats sur une année glissante.\nRemise de 10 % sur deux jours consécutifs.\nAssurance casse sans franchise selon contrat et relation premium.",
+   "https://media.adeo.com/media/5558114/media.png?quality=75",
+   "https://www.leroymerlin.fr/programme-de-fidelite/"
+  ],
+  [
+   "Comment gagner des points ?",
+   "Achats : 1 € = 1 point.\nProduits Presque Parfaits et location matériel : 1 € = 2 points.\nAvis produit : 5 points (limite de 5 avis).\nPublication communauté : 20 points selon conditions.",
+   "https://media.adeo.com/media/5556473/media.png?quality=75",
+   "https://www.leroymerlin.fr/programme-de-fidelite/"
+  ],
+  [
+   "LEROY&MOI PRO",
+   "Programme gratuit pour les pros du bâtiment éligibles.\nRemises permanentes : 3 %, 6 % ou 8 % selon statut.\nBonus chantier : 10 % à partir du seuil de 2 000 € selon conditions.\nRetour jusqu’à 12 mois sans ticket.",
+   "https://media.adeo.com/media/5558115/media.png?quality=75",
+   "https://www.leroymerlin.fr/pro/ ; https://www.leroymerlin.fr/programme-de-fidelite/"
+  ],
+  [
+   "Les services qui font gagner du temps aux pros",
+   "Prix HT affichables après connexion ; historique et factures dans le compte.\nRetrait 2 h et livraison chantier selon éligibilité.\nBonus chantier non cumulable avec la remise permanente ; hors Marketplace et frais de livraison.",
+   "https://media.adeo.com/media/5558115/media.png?quality=75",
+   "https://www.leroymerlin.fr/pro/"
+  ],
+  [
+   "Le bon programme au bon moment",
+   "Particulier : qualifier le projet et comparer les avantages des deux options.\nProfessionnel : vérifier l’activité et l’éligibilité au programme PRO.\nPack emménagement : 10 % sur une journée selon modalités.\nPrésenter les conditions avant adhésion.",
+   "https://media.adeo.com/media/5556472/media.png?quality=75",
+   "https://www.leroymerlin.fr/programme-de-fidelite/ ; https://www.leroymerlin.fr/pro/"
+  ]
+ ]
+};
+const PPT_PUBLIC_TITLES={"livraison":"Livraison · les essentiels terrain","financement":"Financement · accompagner le budget","pose":"Service pose · du projet au chantier","location":"Location · matériel et utilitaires","sav":"SAV · réparer et accompagner","retrait":"Retrait 2 h · le parcours client","fidelite":"Fidélisation · les programmes et avantages"};
+function pptInstallPublicContent(){
+ if(data.publicPresentationVersion===1)return;
+ const comparable=s=>{const {id,...rest}=s;return rest};
+ for(const [id,rows] of Object.entries(PPT_PUBLIC_CONTENT)){
+  const baseline=id==='fidelite'?loyaltyPresentation():makePresentation(id,'Les essentiels : '+theme(id).name);
+  const untouched=data.presentations.find(d=>d.theme===id&&d.title===baseline.title&&d.description===baseline.description&&JSON.stringify(d.slides.map(comparable))===JSON.stringify(baseline.slides.map(comparable)));
+  const deck={id:'public-service-'+id,theme:id,title:PPT_PUBLIC_TITLES[id],description:'Sources publiques Leroy Merlin · 16/12/2026 · à compléter et valider à Calais.',slides:rows.map(([title,body,image,source],i)=>({id:'public-'+id+'-'+(i+1),layout:'split',transition:'fade',palette:'light',title,subtitle:'',body,imageUrl:image||theme(id).img,videoUrl:'',notes:'Sources consultées le 16/12/2026 : '+source+'\\nVérifier les conditions et modalités locales en vigueur avant la formation. '+(image?'Visuel : site Leroy Merlin / ADEO.':'Visuel : mascotte Services.FUN.'),bullets:'',caption:''}))};
+  if(untouched){const at=data.presentations.indexOf(untouched);data.presentations[at]={...deck,id:untouched.id};}
+  else if(!data.presentations.some(d=>d.id===deck.id)){data.presentations.push(deck);}
+ }
+ data.publicPresentationVersion=1;
+}
+
 function initPresentations(){
  if(!Array.isArray(data.presentations)){data.presentations=Object.keys(THEMES).filter(t=>t!=='fidelite').map(t=>makePresentation(t,`Les essentiels : ${theme(t).name}`));}
  if(!Array.isArray(data.modules))data.modules=[];
@@ -63,6 +281,7 @@ function initPresentations(){
  if(!fidelityModule){fidelityModule={id:'quiz-fidelite',theme:'fidelite',title:'Quiz fidélisation client',subtitle:'Particuliers et professionnels : distingue les offres à partir des supports.',slides:clone(fidelityQuestions)};data.modules.push(fidelityModule);}
  let quizHub=data.modules.find(m=>m.id==='quiz-global-services');
  if(quizHub){const present=new Set(quizHub.slides.filter(s=>s.loyaltyQuestion).map(s=>s.question));fidelityQuestions.filter(s=>!present.has(s.question)).forEach(s=>{const c=clone(s);c.id=uid();quizHub.slides.push(c)});}
+ pptInstallPublicContent();
  if(!state.pptId)state.pptId=data.presentations[0]?.id;
  if(!state.pptSlideId)state.pptSlideId=null;
  if(!state.pptPlayer)state.pptPlayer=null;
