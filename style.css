@@ -473,3 +473,34 @@ h1,h2,h3{color:#17261c}
 .ppt-global-team-banner img{display:block;width:100%;height:auto;object-fit:contain}
 @media(max-width:640px){.service-art.ppt-global-team-art{aspect-ratio:1.05}.ppt-global-team-banner{margin:8px 14px 14px}}
 @media(prefers-reduced-motion:reduce){.service-card:hover .ppt-global-team-art img{transform:none}}
+
+/* 17/12/2026 — projection 16:9 sans défilement, texte en points clés. */
+.ppt-player-overlay{height:100vh;height:100dvh;overflow:hidden}
+.ppt-player-top,.ppt-player-bottom{box-sizing:border-box;min-width:0}
+.ppt-player-top>.row,.ppt-player-bottom>.row{flex-shrink:0;gap:6px;flex-wrap:nowrap}
+.ppt-player-body{container-type:size;overflow:hidden;padding:8px;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.ppt-present-stage{width:min(100%,calc((100vh - 150px)*16/9));width:min(100cqw,177.777cqh);height:auto;aspect-ratio:16/9;min-height:0;max-height:100%;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.ppt-preview-ratio{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.ppt-slide-canvas{container-type:size;--ppt-fit:1;min-width:0;min-height:0;padding:3.5% 5% 6%;gap:0}
+.ppt-slide-canvas .ppt-label{font-size:clamp(7px,1.35cqw,20px);margin:0 0 1%;flex:none}
+.ppt-slide-canvas h1,.ppt-player-overlay .ppt-slide-canvas h1{font-size:6.4cqw;line-height:1.04;margin:.13em 0;overflow-wrap:anywhere}
+.ppt-slide-canvas h2,.ppt-player-overlay .ppt-slide-canvas h2{font-size:4.7cqw;line-height:1.1;margin:.12em 0 .32em;flex:none;overflow-wrap:anywhere}
+.ppt-slide-canvas p,.ppt-player-overlay .ppt-slide-canvas p{font-size:2.55cqw;line-height:1.3}
+.ppt-slide-canvas footer,.ppt-player-overlay .ppt-slide-canvas footer{font-size:1.25cqw;bottom:2.4%;left:5%;right:5%}
+.ppt-slide-canvas .ppt-points{display:grid;align-content:center;gap:calc(1.35cqh * var(--ppt-fit));flex:1;min-height:0;max-width:100%;overflow:hidden;margin:0;padding:0}
+.ppt-slide-canvas .ppt-points li,.ppt-player-overlay .ppt-slide-canvas .ppt-points li{display:flex;align-items:flex-start;gap:1.1cqw;font-size:calc(3.35cqw * var(--ppt-fit));line-height:1.22;font-weight:650;min-width:0;overflow-wrap:anywhere}
+.ppt-slide-canvas .ppt-points li:before{content:'✱';width:1.9cqw;height:auto;flex:none;font-size:1em;line-height:1.22;border-radius:0;background:transparent;color:var(--ppt-accent)}
+.ppt-slide-canvas .ppt-points li span{min-width:0}
+.ppt-slide-canvas .ppt-points strong{font-weight:900;color:var(--ppt-accent)}
+.ppt-slide-canvas .ppt-split-content,.ppt-loyalty-slide .ppt-split-content{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:3%;align-items:stretch;min-height:0;overflow:hidden}
+.ppt-slide-canvas .ppt-split-points{height:100%;max-height:100%;gap:calc(1.7cqh * var(--ppt-fit))}
+.ppt-slide-canvas .ppt-split-points li,.ppt-player-overlay .ppt-slide-canvas .ppt-split-points li{font-size:calc(2.85cqw * var(--ppt-fit));line-height:1.23}
+.ppt-slide-canvas .ppt-split-image{min-width:0;min-height:0;width:100%;height:100%;object-fit:contain;align-self:center}
+.ppt-slide-canvas .ppt-steps-list span,.ppt-player-overlay .ppt-slide-canvas .ppt-steps-list span{font-size:2.65cqw;line-height:1.22}
+.ppt-slide-canvas .ppt-steps-list b{width:5cqw;height:5cqw;font-size:2.6cqw}
+.ppt-slide-canvas .ppt-steps-list>div{min-height:0;padding:2%;gap:1.5cqw}
+.ppt-slide-canvas .ppt-layout-canvas-quote blockquote,.ppt-layout-canvas-quote blockquote{font-size:3.6cqw;line-height:1.3}
+.ppt-slide-canvas .ppt-giant-quote{font-size:10cqw}
+.ppt-slide-canvas .ppt-finale{font-size:10cqw}
+@media(max-width:600px){.ppt-player-top,.ppt-player-bottom{padding:7px;gap:5px;height:auto;min-height:45px}.ppt-player-bottom>span{display:none}.ppt-player-bottom{justify-content:center}.ppt-player-top .btn,.ppt-player-bottom .btn{font-size:11px;padding:7px}.ppt-player-top strong{min-width:0}.ppt-player-body{padding:4px}}
+@media(max-height:400px) and (min-width:601px){.ppt-player-top,.ppt-player-bottom{height:auto;min-height:38px;padding:4px 10px}.ppt-player-top .btn,.ppt-player-bottom .btn{padding:4px 8px}.ppt-player-body{padding:4px}}

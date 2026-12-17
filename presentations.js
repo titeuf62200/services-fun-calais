@@ -253,6 +253,161 @@ const PPT_PUBLIC_CONTENT={
  ]
 };
 const PPT_PUBLIC_TITLES={"livraison":"Livraison · les essentiels terrain","financement":"Financement · accompagner le budget","pose":"Service pose · du projet au chantier","location":"Location · matériel et utilitaires","sav":"SAV · réparer et accompagner","retrait":"Retrait 2 h · le parcours client","fidelite":"Fidélisation · les programmes et avantages"};
+/* Résumés projetables : uniquement les textes de référence inchangés. */
+const PPT_COMPACT_TEXT=new Map([
+ [
+  "À DOMICILE / CHANTIER : pour éviter les contraintes de transport.\nPOINT RELAIS : pour les colis éligibles.\nEXPRESS 24 H : uniquement sur les références signalées.\nRETRAIT MAGASIN : gratuit si disponible.",
+  "À domicile / chantier : éviter le transport\nPoint relais : colis éligibles\nExpress 24 h : références signalées\nRetrait magasin : gratuit si disponible"
+ ],
+ [
+  "Poids et dimensions des produits\nAdresse, accès du camion, étage et contraintes du chantier\nDate souhaitée et présence du client\nVérifier si une prestation dans la pièce est proposée.",
+  "Poids et dimensions\nAdresse, accès camion, étage, contraintes\nDate souhaitée et présence du client\nLivraison dans la pièce : vérifier l’offre"
+ ],
+ [
+  "Le prix dépend du poids, du volume et du mode choisi.\nPour les articles encombrants, le transporteur organise un rendez-vous.\nConfirmer le tarif et la date dans l’outil de vente avant de s’engager.",
+  "Tarif selon poids, volume et mode\nEncombrants : rendez-vous transporteur\nValider tarif et date dans l’outil de vente"
+ ],
+ [
+  "Exemple : un client achète un portail ou une palette de dalles.\nProposer la livraison avant la caisse ; vérifier l’accès et le lieu de dépose.\nEn cas d’incident de livraison, orienter vers le service client.",
+  "Portail, palette de dalles : proposer la livraison avant caisse\nVérifier l’accès et le lieu de dépose\nIncident : orienter vers le service client"
+ ],
+ [
+  "Le financement permet de répartir le paiement d’un projet.\nLe client peut estimer son budget avant de venir en magasin.\nLeroy Merlin travaille avec Oney ; l’accord dépend du dossier.",
+  "Répartir le paiement du projet\nEstimer le budget avant la visite\nPartenaire Oney : accord selon dossier"
+ ],
+ [
+  "LEROY&MOI : accès à une offre 5 fois sans frais.\nLEROY&MOI+ : offre 10 fois sans frais, une fois par an, de 500 à 3 000 € selon modalités.\nVérifier les exclusions et les offres disponibles.",
+  "Leroy&Moi : 5x sans frais\nLeroy&Moi+ : 10x sans frais, 1 fois/an\n10x : de 500 à 3 000 € selon modalités\nVérifier offres et exclusions"
+ ],
+ [
+  "Identifier le coût total du projet et le besoin du client.\nOrienter vers l’espace financement ou le simulateur Oney.\nFaire confirmer les pièces, échéances, frais et conditions d’acceptation.",
+  "Identifier le budget total et le besoin\nOrienter vers l’espace financement ou Oney\nConfirmer pièces, échéances, frais et acceptation"
+ ],
+ [
+  "Ne jamais garantir l’accord du crédit.\nExpliquer la différence entre paiement fractionné et crédit.\nUn crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.",
+  "Ne jamais garantir l’accord du crédit\nDistinguer paiement fractionné et crédit\nUn crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager."
+ ],
+ [
+  "Proposer la pose lorsque le client manque de temps, d’outils ou de savoir-faire.\nUn artisan partenaire réalise les travaux selon le devis.\nLe magasin coordonne les étapes prévues dans la prestation.",
+  "Besoin : manque de temps, d’outils ou de savoir-faire\nTravaux par un artisan partenaire selon devis\nCoordination des étapes prévues par le magasin"
+ ],
+ [
+  "Conseil et premier chiffrage\nVisite technique si nécessaire\nDevis définitif : produits + prestation\nPlanification puis réalisation et suivi",
+  "Conseil et premier chiffrage\nVisite technique si nécessaire\nDevis définitif : produits + pose\nPlanification, réalisation et suivi"
+ ],
+ [
+  "Exemple cuisine : montage, plan de travail, évier, électroménager et finitions selon devis.\nDépose et adaptations éventuelles : à confirmer.\nLes garanties dépendent de la nature des travaux.",
+  "Cuisine : montage, plan de travail, évier, électroménager, finitions selon devis\nDépose et adaptations : à confirmer\nGaranties selon la nature des travaux"
+ ],
+ [
+  "Cuisine, salle de bains, menuiserie, chauffage, isolation : vérifier les prestations disponibles.\nPour un projet portail, terrasse ou clôture, consulter le catalogue local avant de proposer un devis.\nIdentifier les contraintes techniques et le bon interlocuteur.",
+  "Cuisine, salle de bains, menuiserie, chauffage, isolation : vérifier les prestations\nPortail, terrasse, clôture : consulter le catalogue local\nIdentifier contraintes et interlocuteur"
+ ],
+ [
+  "Pour un besoin ponctuel : outil professionnel sans achat ni stockage.\nEntretien du jardin, nettoyage, ponçage, découpe, gros œuvre.\nLe catalogue inclut une offre partenaire LOXAM.",
+  "Besoin ponctuel : outil pro sans achat ni stockage\nJardin, nettoyage, ponçage, découpe, gros œuvre\nOffre partenaire LOXAM"
+ ],
+ [
+  "Identifier le matériel adapté et les dates\nVérifier la disponibilité et réserver\nConfirmer le paiement et le retrait\nExpliquer le fonctionnement et la sécurité",
+  "Choisir le matériel et les dates\nVérifier disponibilité et réserver\nConfirmer paiement et retrait\nExpliquer utilisation et sécurité"
+ ],
+ [
+  "La journée est calendaire, pas une durée de 24 h.\nVérifier dépôt de garantie, accessoires, protections et consommables.\nProlongation : appeler le magasin avant le retour prévu.",
+  "Journée calendaire, pas 24 h\nVérifier dépôt, accessoires, protections et consommables\nProlongation : appeler avant le retour prévu"
+ ],
+ [
+  "Pour transporter les articles volumineux, vérifier les véhicules disponibles à Calais.\nConfirmer le permis requis, les conditions, le créneau et le coût auprès du service.\nLes marchandises restent au magasin de retrait prévu.",
+  "Articles volumineux : vérifier les utilitaires à Calais\nConfirmer permis, conditions, créneau et coût\nMarchandises au magasin de retrait prévu"
+ ],
+ [
+  "Réparation : appareil en panne, diagnostic puis intervention.\nEntretien : machine fonctionnelle, prévention des pannes.\nPièces détachées et solutions pour prolonger la vie du produit.",
+  "Réparation : panne, diagnostic, intervention\nEntretien : prévenir les pannes\nPièces détachées : prolonger la vie du produit"
+ ],
+ [
+  "Identifier le produit, son vendeur et la panne\nDéclaration en ligne ou en magasin\nDiagnostic puis intervention / devis\nSuivi depuis le compte, notification au retour",
+  "Identifier produit, vendeur et panne\nDéclarer en ligne ou en magasin\nDiagnostic puis intervention / devis\nSuivi dans le compte et notification au retour"
+ ],
+ [
+  "Panne couverte : prise en charge selon garantie.\nHors garantie : diagnostic annoncé à 30 €, déduit si devis accepté.\nDépannage simple : 10 € par tranche de 10 min si disponible.\nVérifier le tarif avant engagement.",
+  "Panne couverte : selon garantie\nHors garantie : diagnostic 30 €, déduit si devis accepté\nDépannage simple : 10 €/10 min si disponible\nConfirmer le tarif avant engagement"
+ ],
+ [
+  "Marketplace : contacter le vendeur partenaire via le compte.\nAchat ailleurs encore garanti : contacter l’enseigne d’origine.\nProduit fixe ou encombrant : contacter le service client avant déplacement.\nPrêt de matériel : selon magasin et disponibilité.",
+  "Marketplace : vendeur partenaire via le compte\nAchat ailleurs sous garantie : enseigne d’origine\nProduit fixe ou encombrant : contacter le service client avant déplacement\nPrêt : selon magasin et disponibilité"
+ ],
+ [
+  "Retrait gratuit pour les produits éligibles et disponibles dans le magasin choisi.\nCommande sur le site ou l’application, avec choix du créneau.\nAttendre la confirmation que la commande est prête.",
+  "Gratuit : produits éligibles et en stock\nCommander sur le site ou l’application\nChoisir le créneau proposé\nAttendre la confirmation de préparation"
+ ],
+ [
+  "Sélectionner Calais et vérifier le stock\nCommander et choisir le retrait proposé\nAttendre le message de disponibilité\nSuivre les instructions de retrait",
+  "Choisir Calais et vérifier le stock\nCommander et choisir le retrait\nAttendre le message de disponibilité\nSuivre les instructions de retrait"
+ ],
+ [
+  "Le magasin annonce le retrait marchandises, le drive et les lockers.\nVérifier les horaires, le lieu exact et l’éligibilité de la commande.\nLes casiers ne conviennent pas à tous les produits.",
+  "À Calais : retrait marchandises, drive, lockers\nVérifier horaires, lieu et éligibilité\nCasiers : produits adaptés uniquement"
+ ],
+ [
+  "Ne pas promettre 2 h si le produit est indisponible ou vendu par un partenaire Marketplace.\nVérifier le statut de la commande avant d’envoyer le client au retrait.\nPrévoir un véhicule adapté au volume et au poids.",
+  "Ne pas promettre 2 h : rupture ou Marketplace\nVérifier le statut avant d’orienter le client\nVéhicule adapté au poids et au volume"
+ ],
+ [
+  "Gratuit. 10 € de remise par 500 points.\nRetours éligibles jusqu’à 12 mois sans ticket.\nFinancement 5x sans frais et garantie réparation prolongée de 2 à 5 ans.\nOffres et avantages partenaires.",
+  "Gratuit : 10 € de remise / 500 points\nRetour jusqu’à 12 mois sans ticket (éligible)\n5x sans frais · garantie réparation de 2 à 5 ans\nOffres et avantages partenaires"
+ ],
+ [
+  "10 € par an ; remise de bienvenue de 5 %.\nJournée à 10 % par 2 000 points.\nFinancement 10x sans frais selon conditions.\nAssurance casse avec franchise de 70 € selon contrat.",
+  "10 €/an · bienvenue : 5 %\nJournée à 10 % / 2 000 points\n10x sans frais selon conditions\nAssurance casse : franchise 70 € selon contrat"
+ ],
+ [
+  "Accessible avec LEROY&MOI+ à partir de 10 000 € d’achats sur une année glissante.\nRemise de 10 % sur deux jours consécutifs.\nAssurance casse sans franchise selon contrat et relation premium.",
+  "Leroy&Moi+ : dès 10 000 € sur une année glissante\n10 % sur 2 jours consécutifs\nAssurance casse sans franchise selon contrat\nRelation premium"
+ ],
+ [
+  "Achats : 1 € = 1 point.\nProduits Presque Parfaits et location matériel : 1 € = 2 points.\nAvis produit : 5 points (limite de 5 avis).\nPublication communauté : 20 points selon conditions.",
+  "Achats : 1 € = 1 point\nPresque Parfaits et location matériel : 1 € = 2 points\nAvis produit : 5 points (5 avis max.)\nCommunauté : 20 points par publication selon conditions"
+ ],
+ [
+  "Programme gratuit pour les pros du bâtiment éligibles.\nRemises permanentes : 3 %, 6 % ou 8 % selon statut.\nBonus chantier : 10 % à partir du seuil de 2 000 € selon conditions.\nRetour jusqu’à 12 mois sans ticket.",
+  "Gratuit pour les pros du bâtiment éligibles\nRemises permanentes : 3 %, 6 % ou 8 %\nBonus chantier : 10 % dès 2 000 € selon conditions\nRetour jusqu’à 12 mois sans ticket"
+ ],
+ [
+  "Prix HT affichables après connexion ; historique et factures dans le compte.\nRetrait 2 h et livraison chantier selon éligibilité.\nBonus chantier non cumulable avec la remise permanente ; hors Marketplace et frais de livraison.",
+  "Prix HT, historique et factures dans le compte\nRetrait 2 h et livraison chantier selon éligibilité\nBonus chantier non cumulable avec la remise permanente\nHors Marketplace et frais de livraison"
+ ],
+ [
+  "Particulier : qualifier le projet et comparer les avantages des deux options.\nProfessionnel : vérifier l’activité et l’éligibilité au programme PRO.\nPack emménagement : 10 % sur une journée selon modalités.\nPrésenter les conditions avant adhésion.",
+  "Particuliers : qualifier le projet, comparer les offres\nPros : vérifier activité et éligibilité\nPack emménagement : 10 % sur une journée selon modalités\nExpliquer les conditions avant adhésion"
+ ],
+ [
+  "PROFIL REPÈRE\nAchats du quotidien · ticket < 500 € · pas de projet de pièce à venir\n\nAVANTAGES\nGratuit · 1 € = 1 point · 10 € dès 500 points\nRetour 12 mois sans ticket · extension de garantie +3 ans · financement 5x sans frais",
+  "Profil repère : ticket < 500 €, sans projet de pièce\nGratuit · 1 € = 1 point · 10 €/500 points\nRetour 12 mois sans ticket\nGarantie +3 ans · 5x sans frais"
+ ],
+ [
+  "ACCÈS · 10 € / AN\nProfil repère du support : ticket ≥ 500 € OU projet de plus de 2 000 € dans l’année\n\nAVANTAGES\n5 % journée de bienvenue · 10 % journée fidélité tous les 2 000 points\nRetour 12 mois · garantie +3 ans · financement 10x sans frais · assurance casse (franchise indiquée : 70 €)\nStatut Privilège dès 10 000 € / an : journée 10 % sur 2 jours, relation premium, événements",
+  "10 €/an · profil repère : ticket ≥ 500 € ou projet > 2 000 €/an\nBienvenue : 5 % · journée fidélité : 10 % / 2 000 points\nRetour 12 mois · garantie +3 ans · 10x sans frais\nAssurance casse : franchise 70 €\nPrivilège dès 10 000 €/an : 10 % sur 2 jours, relation premium, événements"
+ ],
+ [
+  "PUBLIC · CLIENTS PROFESSIONNELS\nPaliers annuels d’achats TTC\n\n3 % · 0 à 9 999 €  |  GOLD 6 % · 10 000 à 24 999 €  |  PLATINE 8 % · plus de 25 000 €\n\nCHANTIER PRO · 10 % dès 2 000 € d’achats\nRetour 12 mois sans ticket\nPaiement différé : déploiement en cours · conseiller dédié : POC en cours",
+  "Professionnels · paliers annuels TTC\n3 % : 0–9 999 € · Gold 6 % : 10 000–24 999 €\nPlatine 8 % : plus de 25 000 €\nChantier PRO : 10 % dès 2 000 €\nRetour 12 mois sans ticket\nPaiement différé / conseiller dédié : déploiement / POC en cours"
+ ]
+]);
+function pptCompactReferenceSlides(){
+ for(const deck of data.presentations||[])for(const s of deck.slides||[]){
+  if(s.layout!=='split'||!PPT_COMPACT_TEXT.has(s.body))continue;
+  const original=s.body;
+  s.body=PPT_COMPACT_TEXT.get(original);
+  s.notes=[s.notes,'Texte de référence avant synthèse :\n'+original].filter(Boolean).join('\n\n');
+ }
+}
+function pptSplitPoints(body){
+ const lines=String(body||'').split(/\r?\n/).map(x=>x.trim().replace(/^(?:[-*•★]\s+|\d+[.)]\s+)/,'')).filter(Boolean);
+ return '<ul class="ppt-points ppt-split-points">'+lines.map(line=>{
+  const colon=line.indexOf(' : ');
+  return '<li><span>'+ (colon>0&&colon<55?'<strong>'+pptEsc(line.slice(0,colon))+'</strong>'+pptEsc(line.slice(colon)):pptEsc(line))+'</span></li>';
+ }).join('')+'</ul>';
+}
+
 function pptInstallPublicContent(){
  if(data.publicPresentationVersion===1)return;
  const comparable=s=>{const {id,...rest}=s;return rest};
@@ -289,6 +444,7 @@ function initPresentations(){
  let quizHub=data.modules.find(m=>m.id==='quiz-global-services');
  if(quizHub){const present=new Set(quizHub.slides.filter(s=>s.loyaltyQuestion).map(s=>s.question));fidelityQuestions.filter(s=>!present.has(s.question)).forEach(s=>{const c=clone(s);c.id=uid();quizHub.slides.push(c)});}
  pptInstallPublicContent();
+ pptCompactReferenceSlides();
  if(!state.pptId)state.pptId=data.presentations[0]?.id;
  if(!state.pptSlideId)state.pptSlideId=null;
  if(!state.pptPlayer)state.pptPlayer=null;
@@ -359,7 +515,7 @@ function pptImageMarkup(raw,alt='',cls='',fallback=''){const src=pptSafeImage(ra
 function pptMarkupSlide(s,deck){const t=theme(deck.theme);const points=String(s.bullets||'').split('\n').map(x=>x.trim()).filter(Boolean);const coverMascot=t.img;const title=pptEsc(s.title||'Titre de la diapositive');const subtitle=pptEsc(s.subtitle||'');const body=pptEsc(s.body||'').replace(/\n/g,'<br>');let inside='';switch(s.layout){
  case 'cover':inside=`<div class="ppt-text-area"><span class="ppt-label">${pptEsc(t.name)} · SERVICES.FUN</span><h1>${title}</h1><p>${subtitle}</p></div>${pptImageMarkup(coverMascot,t.name,'ppt-big-mascot')}`;break;
  case 'bullets':inside=`<span class="ppt-label">${pptEsc(t.name)} · À RETENIR</span><h2>${title}</h2><ul class="ppt-points">${points.map(p=>`<li>${pptEsc(p)}</li>`).join('')}</ul>`;break;
- case 'split':inside=`<span class="ppt-label">${pptEsc(t.name)} · L’ESSENTIEL</span><h2>${title}</h2><div class="ppt-split-content"><p>${body}</p>${pptImageMarkup(s.imageUrl,t.name,'ppt-split-image',t.img)}</div>`;break;
+ case 'split':inside=`<span class="ppt-label">${pptEsc(t.name)} · L’ESSENTIEL</span><h2>${title}</h2><div class="ppt-split-content">${pptSplitPoints(s.body)}${pptImageMarkup(s.imageUrl,t.name,'ppt-split-image',t.img)}</div>`;break;
  case 'image':inside=`<span class="ppt-label">${pptEsc(t.name)} · VISUEL</span><h2>${title}</h2>${pptImageMarkup(s.imageUrl,t.name,'ppt-hero-image')}<p class="ppt-caption">${pptEsc(s.caption||'')}</p>`;break;
  case 'video':inside=`<span class="ppt-label">${pptEsc(t.name)} · PAUSE VIDÉO</span><h2>${title}</h2><div class="ppt-video-wrap" data-action="ppt-media">${videoEmbed(s.videoUrl)||'<div class="ppt-empty-media">▶️ <span>Renseigne une URL YouTube ou MP4 pour afficher ta vidéo.</span></div>'}</div><p class="ppt-caption">${body}</p>`;break;
  case 'steps':inside=`<span class="ppt-label">${pptEsc(t.name)} · ÉTAPE PAR ÉTAPE</span><h2>${title}</h2><div class="ppt-steps-list">${points.map((p,i)=>`<div><b>${i+1}</b><span>${pptEsc(p.replace(/^\d+\.\s*/,''))}</span></div>`).join('')}</div>`;break;
@@ -406,3 +562,29 @@ function pptHandleChange(el){if(el.dataset.pptServiceImport){pptImportService(el
 
 // A remote illustration must not leave the slide empty if its host is unavailable.
 document.addEventListener('error',event=>{const el=event.target;const fallback=el?.dataset?.pptFallback;if(fallback&&el.tagName==='IMG'){delete el.dataset.pptFallback;el.src=fallback;}},true);
+
+/* Recalculate when a slide is rendered, edited, resized or enters fullscreen. */
+(function(){
+ let pending=false;
+ function fitSlides(){
+  pending=false;
+  document.querySelectorAll('.ppt-slide-canvas').forEach(canvas=>{
+   const list=canvas.querySelector('.ppt-points');
+   if(!list||!canvas.clientHeight)return;
+   canvas.style.setProperty('--ppt-fit','1');
+   for(let scale=1;scale>0.38&&(list.scrollHeight>list.clientHeight+1||list.scrollWidth>list.clientWidth+1);){
+    scale=Math.max(.38,scale-.05);
+    canvas.style.setProperty('--ppt-fit',scale.toFixed(2));
+   }
+  });
+ }
+ function schedule(){if(!pending){pending=true;requestAnimationFrame(fitSlides);}}
+ document.addEventListener('DOMContentLoaded',()=>{
+  const app=document.getElementById('app');
+  if(app)new MutationObserver(schedule).observe(app,{childList:true,subtree:true,characterData:true});
+  window.addEventListener('resize',schedule);
+  document.addEventListener('fullscreenchange',schedule);
+  if(document.fonts)document.fonts.ready.then(schedule);
+  schedule();
+ });
+})();
